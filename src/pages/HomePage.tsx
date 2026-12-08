@@ -16,7 +16,7 @@ export function HomePage() {
     `Hi ${config.shortName}, I want to check available IDs.`
   );
 
-  const animatedDeals = useCountUp(10000, 1400);
+  const animatedDeals = useCountUp(100, 1100);
   const stockReveal = useReveal();
   const proofReveal = useReveal();
   const trustReveal = useReveal();
@@ -56,7 +56,7 @@ export function HomePage() {
               to="/stock"
               className="charge-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] px-7 py-3.5 text-sm font-extrabold text-black shadow-[0_0_30px_rgba(212,175,55,0.35)] transition hover:scale-[1.02] hover:brightness-110"
             >
-              Browse Live Stock
+              Available Stock
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link

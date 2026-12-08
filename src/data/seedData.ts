@@ -11,7 +11,7 @@ export const DEFAULT_STORE_CONFIG: StoreConfig = {
   whatsappNumber: '',
   instagramHandle: '',
   youtubeHandle: '',
-  dealsCount: '10,000+',
+  dealsCount: '100+',
 };
 
 export const SEED_STOCK: StockItem[] = [

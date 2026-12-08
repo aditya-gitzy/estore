@@ -238,7 +238,7 @@ values (
     "whatsappNumber": "",
     "instagramHandle": "",
     "youtubeHandle": "",
-    "dealsCount": "10,000+"
+    "dealsCount": "100+"
   }'::jsonb
 )
 on conflict (key) do nothing;

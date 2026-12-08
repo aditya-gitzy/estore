@@ -4,31 +4,20 @@ import { StockCard } from '../components/StockCard';
 import { useStore } from '../context/StoreContext';
 
 const CATEGORIES = ['All', 'Budget', 'Mid Premium', 'High Premium', 'Offer Sale'] as const;
-const PRICE_RANGES = [
-  { id: 'all', label: 'Any Price', min: 0, max: Infinity },
-  { id: 'under10', label: 'Under ₹10,000', min: 0, max: 10000 },
-  { id: '10to25', label: '₹10,000 – ₹25,000', min: 10000, max: 25000 },
-  { id: '25to50', label: '₹25,000 – ₹50,000', min: 25000, max: 50000 },
-  { id: '50plus', label: '₹50,000+', min: 50000, max: Infinity },
-] as const;
 
 export function StockPage() {
   const { stock, loading } = useStore();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<string>('All');
-  const [priceRange, setPriceRange] = useState<string>('all');
   const [hideSold, setHideSold] = useState(true);
-  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
 
   const filtered = useMemo(() => {
-    const range = PRICE_RANGES.find((r) => r.id === priceRange) ?? PRICE_RANGES[0];
     const q = search.trim().toLowerCase();
 
     return stock
       .filter((item) => item.status !== 'hidden')
       .filter((item) => (hideSold ? item.status !== 'sold' : true))
       .filter((item) => (category === 'All' ? true : item.category === category))
-      .filter((item) => item.price_inr >= range.min && item.price_inr <= range.max)
       .filter((item) => {
         if (!q) return true;
         return (
@@ -38,19 +27,13 @@ export function StockPage() {
           item.highlights.some((h) => h.toLowerCase().includes(q))
         );
       })
-      .sort((a, b) => {
-        if (sortBy === 'price-asc') return a.price_inr - b.price_inr;
-        if (sortBy === 'price-desc') return b.price_inr - a.price_inr;
-        return Number(b.featured) - Number(a.featured);
-      });
-  }, [stock, search, category, priceRange, hideSold, sortBy]);
+      .sort((a, b) => Number(b.featured) - Number(a.featured));
+  }, [stock, search, category, hideSold]);
 
   const resetFilters = () => {
     setSearch('');
     setCategory('All');
-    setPriceRange('all');
     setHideSold(true);
-    setSortBy('featured');
   };
 
   return (
@@ -73,39 +56,15 @@ export function StockPage() {
 
       {/* Filters */}
       <div className="card-glass mt-8 rounded-2xl p-4 sm:p-5">
-        <div className="grid gap-3 md:grid-cols-4">
-          <div className="relative md:col-span-2">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search ID (SP-001), Glacier, Fool, X-Suit, Ferrari..."
-              className="w-full rounded-xl border border-white/10 bg-[#090B12] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400/50 focus:outline-none"
-            />
-          </div>
-
-          <select
-            value={priceRange}
-            onChange={(e) => setPriceRange(e.target.value)}
-            className="rounded-xl border border-white/10 bg-[#090B12] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400/50 focus:outline-none"
-          >
-            {PRICE_RANGES.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.label}
-              </option>
-            ))}
-          </select>
-
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="rounded-xl border border-white/10 bg-[#090B12] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400/50 focus:outline-none"
-          >
-            <option value="featured">Sort: Featured First</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-          </select>
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search ID (SP-001), Glacier, Fool, X-Suit, Ferrari..."
+            className="w-full rounded-xl border border-white/10 bg-[#090B12] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400/50 focus:outline-none"
+          />
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
