@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { StoreProvider } from './context/StoreContext';
@@ -11,6 +11,24 @@ import { SocialsPage } from './pages/SocialsPage';
 import { StockPage } from './pages/StockPage';
 import { UpdatesPage } from './pages/UpdatesPage';
 
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <div key={location.pathname} className="page-enter">
+      <Routes location={location}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/stock" element={<StockPage />} />
+        <Route path="/proofs" element={<ProofsPage />} />
+        <Route path="/reviews" element={<ReviewsPage />} />
+        <Route path="/buy-sell" element={<BuySellPage />} />
+        <Route path="/updates" element={<UpdatesPage />} />
+        <Route path="/socials" element={<SocialsPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+      </Routes>
+    </div>
+  );
+}
+
 export function App() {
   return (
     <StoreProvider>
@@ -18,16 +36,7 @@ export function App() {
         <div className="flex min-h-screen flex-col bg-[#07080D]">
           <Navbar />
           <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/stock" element={<StockPage />} />
-              <Route path="/proofs" element={<ProofsPage />} />
-              <Route path="/reviews" element={<ReviewsPage />} />
-              <Route path="/buy-sell" element={<BuySellPage />} />
-              <Route path="/updates" element={<UpdatesPage />} />
-              <Route path="/socials" element={<SocialsPage />} />
-              <Route path="/admin" element={<AdminPage />} />
-            </Routes>
+            <AnimatedRoutes />
           </main>
           <Footer />
         </div>

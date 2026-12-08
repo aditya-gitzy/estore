@@ -137,7 +137,7 @@ export function StockCard({ item }: { item: StockItem }) {
 
         <div className="mt-auto pt-5">
           <div className="flex items-end justify-between border-t border-white/10 pt-4">
-            <div>
+            <div className="price-shine rounded-lg pr-2">
               <div className="text-[11px] font-medium text-slate-400 uppercase">Direct Price</div>
               <div className="flex items-baseline gap-2">
                 <span className="font-head text-xl font-extrabold text-amber-300">
@@ -151,7 +151,7 @@ export function StockCard({ item }: { item: StockItem }) {
               </div>
             </div>
             {discountPct && (
-              <span className="rounded-md bg-emerald-500/15 px-2 py-1 text-xs font-bold text-emerald-300">
+              <span className="price-shine rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300 border border-emerald-400/25">
                 {discountPct}% OFF
               </span>
             )}

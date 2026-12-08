@@ -1,19 +1,31 @@
 import { ArrowRight, CheckCircle2, Flame, MessageSquareQuote, Send, ShieldCheck, Star, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { HeroSpotlight } from '../components/HeroSpotlight';
+import { RollingProofMarquee, TiltedProofWallBanner } from '../components/RollingProofWall';
 import { StockCard } from '../components/StockCard';
 import { useStore } from '../context/StoreContext';
+import { useCountUp, useReveal } from '../hooks/useReveal';
 import { buildTelegramMessageLink } from '../lib/format';
 
 export function HomePage() {
   const { config, stock, reviews, proofs } = useStore();
   const featuredStock = stock.filter((s) => s.status !== 'hidden').slice(0, 3);
   const topReviews = reviews.slice(0, 3);
-  const ownerUrl = buildTelegramMessageLink(config.telegramOwner, `Hi ${config.shortName}, I want to check available IDs.`);
+  const ownerUrl = buildTelegramMessageLink(
+    config.telegramOwner,
+    `Hi ${config.shortName}, I want to check available IDs.`
+  );
+
+  const animatedDeals = useCountUp(10000, 1400);
+  const stockReveal = useReveal();
+  const proofReveal = useReveal();
+  const trustReveal = useReveal();
+  const reviewsReveal = useReveal();
 
   return (
-    <div>
+    <div className="page-enter">
       {/* HERO */}
-      <section className="cyber-grid relative overflow-hidden border-b border-cyan-400/15 py-16 sm:py-24">
+      <section className="cyber-grid relative overflow-hidden border-b border-cyan-400/15 py-14 sm:py-20">
         <div className="pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-cyan-500/15 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-amber-500/10 blur-[100px]" />
 
@@ -23,6 +35,7 @@ export function HomePage() {
           </div>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 text-xs font-bold tracking-widest text-cyan-300 uppercase">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse" />
             <Flame className="h-3.5 w-3.5 text-amber-400" />
             ★ {config.tagline}
           </div>
@@ -33,13 +46,14 @@ export function HomePage() {
 
           <p className="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg">
             Buy a verified, single-login BGMI account or sell yours for instant payout. Zero
-            middlemen—every deal is handled directly by the owner and backed by real transaction proofs.
+            middlemen—every deal is handled directly by the owner and backed by real transaction
+            proofs.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/stock"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] px-7 py-3.5 text-sm font-extrabold text-black shadow-[0_0_30px_rgba(212,175,55,0.35)] transition hover:scale-[1.02] hover:brightness-110"
+              className="charge-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] px-7 py-3.5 text-sm font-extrabold text-black shadow-[0_0_30px_rgba(212,175,55,0.35)] transition hover:scale-[1.02] hover:brightness-110"
             >
               Browse Live Stock
               <ArrowRight className="h-4 w-4" />
@@ -52,22 +66,25 @@ export function HomePage() {
             </Link>
           </div>
 
-          {/* STATS STRIP */}
-          <div className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
+          {/* AUTO-ADVANCING HERO SPOTLIGHT CAROUSEL */}
+          <HeroSpotlight stock={stock} config={config} />
+
+          {/* STATS STRIP WITH COUNT-UP */}
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
             {[
-              { label: 'Deals Completed', value: config.dealsCount },
+              { label: 'Deals Completed', value: `${animatedDeals.toLocaleString('en-IN')}+` },
               { label: 'Proof-Backed', value: `${proofs.length}+ Listed` },
               { label: 'Owner Support', value: '24/7 Direct' },
               { label: 'Handover Speed', value: 'Instant' },
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-cyan-400/15 bg-[#0F121D]/90 px-4 py-4 backdrop-blur"
+                className="rounded-2xl border border-cyan-400/15 bg-[#0F121D]/90 px-4 py-4 backdrop-blur transition hover:border-cyan-400/40"
               >
                 <div className="font-head text-xl font-extrabold text-amber-300 sm:text-2xl">
                   {stat.value}
                 </div>
-                <div className="mt-1 text-xs font-medium text-slate-400 uppercase tracking-wider">
+                <div className="mt-1 text-xs font-medium tracking-wider text-slate-400 uppercase">
                   {stat.label}
                 </div>
               </div>
@@ -76,8 +93,15 @@ export function HomePage() {
         </div>
       </section>
 
+      <div className="rgb-flow-line h-[2px] w-full opacity-70" />
+
       {/* FEATURED STOCK */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section
+        ref={stockReveal.ref}
+        className={`fade-reveal mx-auto max-w-7xl px-4 py-16 sm:px-6 ${
+          stockReveal.visible ? 'is-visible' : ''
+        }`}
+      >
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="text-xs font-bold tracking-widest text-cyan-300 uppercase">
@@ -102,8 +126,35 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* 3D TILTED ROLLING PROOF WALL + HORIZONTAL MARQUEE */}
+      <section
+        ref={proofReveal.ref}
+        className={`fade-reveal mx-auto max-w-7xl px-4 pb-16 sm:px-6 ${
+          proofReveal.visible ? 'is-visible' : ''
+        }`}
+      >
+        <TiltedProofWallBanner proofs={proofs} dealsCount={config.dealsCount} />
+
+        <div className="mt-10">
+          <div className="mb-4 flex items-center justify-between">
+            <span className="text-xs font-bold tracking-widest text-cyan-300 uppercase">
+              Live Rolling Deal Proofs (Hover to Pause • Click to Zoom)
+            </span>
+            <Link to="/proofs" className="text-xs font-bold text-amber-300 hover:underline">
+              All proofs →
+            </Link>
+          </div>
+          <RollingProofMarquee proofs={proofs} />
+        </div>
+      </section>
+
       {/* WHY TRUST US */}
-      <section className="border-y border-white/10 bg-[#0B0D15] py-16">
+      <section
+        ref={trustReveal.ref}
+        className={`fade-reveal border-y border-white/10 bg-[#0B0D15] py-16 ${
+          trustReveal.visible ? 'is-visible' : ''
+        }`}
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="text-center">
             <div className="text-xs font-bold tracking-widest text-cyan-300 uppercase">
@@ -132,7 +183,7 @@ export function HomePage() {
                 desc: 'Each account is checked for login binds, gunlab level, and inventory before listing.',
               },
             ].map((card) => (
-              <div key={card.title} className="card-glass rounded-2xl p-6">
+              <div key={card.title} className="card-glass rounded-2xl p-6 hover:-translate-y-1">
                 <div className="inline-flex rounded-xl border border-cyan-400/30 bg-cyan-400/10 p-3 text-cyan-300">
                   <card.icon className="h-6 w-6" />
                 </div>
@@ -145,7 +196,12 @@ export function HomePage() {
       </section>
 
       {/* REVIEWS PREVIEW + CTA */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section
+        ref={reviewsReveal.ref}
+        className={`fade-reveal mx-auto max-w-7xl px-4 py-16 sm:px-6 ${
+          reviewsReveal.visible ? 'is-visible' : ''
+        }`}
+      >
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="text-xs font-bold tracking-widest text-amber-300 uppercase">
@@ -165,7 +221,7 @@ export function HomePage() {
 
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {topReviews.map((rev) => (
-            <div key={rev.id} className="card-glass rounded-2xl p-6">
+            <div key={rev.id} className="card-glass rounded-2xl p-6 hover:-translate-y-1">
               <div className="flex items-center justify-between">
                 <div className="flex gap-1 text-amber-400">
                   {Array.from({ length: rev.rating }).map((_, idx) => (
@@ -185,7 +241,8 @@ export function HomePage() {
           ))}
         </div>
 
-        <div className="mt-14 rounded-3xl border border-cyan-400/25 bg-gradient-to-r from-[#0A1A4A]/80 via-[#121629] to-[#1D1609]/80 p-8 text-center sm:p-12">
+        <div className="relative mt-14 overflow-hidden rounded-3xl border border-cyan-400/25 bg-gradient-to-r from-[#0A1A4A]/80 via-[#121629] to-[#1D1609]/80 p-8 text-center sm:p-12">
+          <div className="rgb-flow-line absolute inset-x-0 top-0 h-[2px]" />
           <MessageSquareQuote className="mx-auto h-9 w-9 text-amber-300" />
           <h3 className="mt-3 font-head text-2xl font-extrabold text-white sm:text-3xl">
             Looking for a Specific BGMI ID?
@@ -199,7 +256,7 @@ export function HomePage() {
               href={ownerUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] px-6 py-3 text-sm font-extrabold text-black"
+              className="charge-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] px-6 py-3 text-sm font-extrabold text-black"
             >
               <Send className="h-4 w-4" />
               Message @{config.telegramOwner}

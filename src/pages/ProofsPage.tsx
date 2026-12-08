@@ -1,5 +1,6 @@
 import { Calendar, CheckCircle2, ExternalLink, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { RollingProofMarquee } from '../components/RollingProofWall';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../lib/format';
 import type { ProofItem } from '../types/store';
@@ -20,7 +21,7 @@ export function ProofsPage() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="page-enter mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-bold tracking-widest text-cyan-300 uppercase">
@@ -39,14 +40,19 @@ export function ProofsPage() {
           href={config.telegramProofs}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] px-5 py-2.5 text-sm font-bold text-black"
+          className="charge-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] px-5 py-2.5 text-sm font-bold text-black"
         >
           Open Telegram Proof Channel
           <ExternalLink className="h-4 w-4" />
         </a>
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-2">
+      {/* Dual-Lane Counter-Scrolling Rolling Showcase */}
+      <div className="mt-8 rounded-3xl border border-cyan-400/15 bg-[#090C16]/80 py-6">
+        <RollingProofMarquee proofs={proofs} />
+      </div>
+
+      <div className="mt-10 flex flex-wrap gap-2">
         {dealTypes.map((type) => (
           <button
             key={type}
@@ -63,7 +69,7 @@ export function ProofsPage() {
         ))}
       </div>
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {filtered.map((proof) => (
           <button
             key={proof.id}
@@ -78,7 +84,7 @@ export function ProofsPage() {
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 loading="lazy"
               />
-              <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 backdrop-blur">
+              <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-lg border border-emerald-400/30 bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300 backdrop-blur">
                 <CheckCircle2 className="h-3 w-3" /> {proof.deal_type}
               </span>
             </div>
@@ -121,7 +127,7 @@ export function ProofsPage() {
             <img
               src={selected.image_url}
               alt={selected.title}
-              className="max-h-[75vh] w-full object-contain bg-black"
+              className="max-h-[75vh] w-full bg-black object-contain"
             />
             <div className="flex items-center justify-between p-4">
               <div>

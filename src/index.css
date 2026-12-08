@@ -7,6 +7,7 @@
     font-family: 'Barlow', ui-sans-serif, system-ui, sans-serif;
     background-color: #07080d;
     color: #e9ecf5;
+    overflow-x: hidden;
   }
 
   h1,
@@ -20,8 +21,8 @@
 
 .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(61, 217, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(61, 217, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(61, 217, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(61, 217, 255, 0.045) 1px, transparent 1px);
   background-size: 42px 42px;
 }
 
@@ -31,14 +32,227 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* Flowing cyan-gold-violet neon divider & border accents */
+.rgb-flow-line {
+  background: linear-gradient(
+    90deg,
+    #3dd9ff,
+    #8a4dff,
+    #d4af37,
+    #3dd9ff,
+    #8a4dff,
+    #d4af37,
+    #3dd9ff
+  );
+  background-size: 300% 100%;
+  animation: rgbflow 7s linear infinite;
+}
+
 .card-glass {
-  background: linear-gradient(180deg, rgba(24, 27, 39, 0.92) 0%, rgba(14, 16, 24, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(24, 27, 39, 0.92) 0%, rgba(12, 14, 22, 0.97) 100%);
   border: 1px solid rgba(61, 217, 255, 0.14);
   box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.75);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .card-glass:hover {
-  border-color: rgba(61, 217, 255, 0.36);
+  border-color: rgba(61, 217, 255, 0.38);
+  box-shadow: 0 18px 46px -14px rgba(61, 217, 255, 0.22), 0 0 24px rgba(212, 175, 55, 0.1);
+}
+
+/* Subtle scroll-triggered fade-in */
+.fade-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fade-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Route page entrance fade */
+.page-enter {
+  animation: page-in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Metallic shine sweep on price tags */
+.price-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.price-shine::after {
+  content: '';
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-22deg);
+  animation: shine-sweep 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Edge-faded horizontal marquee */
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marq-left 42s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marq-right 46s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track-left,
+.marquee-wrap:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+/* 3D-tilted vertical rolling proof columns */
+.wall-tilt {
+  transform: perspective(1400px) rotateX(14deg) rotate(-14deg);
+}
+
+.col-roll-up {
+  animation: col-up 38s linear infinite;
+}
+
+.col-roll-down {
+  animation: col-down 42s linear infinite;
+}
+
+.wall-wrap:hover .col-roll-up,
+.wall-wrap:hover .col-roll-down {
+  animation-play-state: paused;
+}
+
+/* Charging CTA progress bar */
+.charge-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.charge-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05));
+  transform-origin: left;
+  animation: charge-fill 3.2s cubic-bezier(0.3, 0.7, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* Keyframes */
+@keyframes rgbflow {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shine-sweep {
+  0%,
+  55% {
+    left: -60%;
+  }
+  100% {
+    left: 140%;
+  }
+}
+
+@keyframes marq-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marq-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes col-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes col-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes charge-fill {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scaleX(1);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rgb-flow-line,
+  .price-shine::after,
+  .marquee-track-left,
+  .marquee-track-right,
+  .col-roll-up,
+  .col-roll-down,
+  .charge-btn::before,
+  .page-enter {
+    animation: none !important;
+  }
 }
 
 ::-webkit-scrollbar {
