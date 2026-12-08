@@ -20,7 +20,7 @@ export function RollingProofMarquee({ proofs }: { proofs: ProofItem[] }) {
       key={key}
       type="button"
       onClick={() => setSelected(proof)}
-      className="group relative mx-2.5 w-52 shrink-0 overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#0D101B] text-left transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60 sm:w-60"
+      className="rgb-box group relative mx-2.5 w-52 shrink-0 overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-1.5 sm:w-60"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden">
         <img
@@ -116,7 +116,7 @@ export function TiltedProofWallBanner({
   const items = proofs.length > 0 ? [...proofs, ...proofs, ...proofs] : [];
 
   return (
-    <div className="wall-wrap relative overflow-hidden rounded-3xl border border-cyan-400/25 bg-[#090C16] p-8 sm:p-12">
+    <div className="wall-wrap rgb-box relative overflow-hidden rounded-3xl p-8 sm:p-12">
       {/* 3D Tilted Rolling Columns on the right */}
       {items.length > 0 && (
         <div className="pointer-events-none absolute -right-10 -top-16 bottom-0 hidden w-[58%] overflow-hidden opacity-60 md:block">

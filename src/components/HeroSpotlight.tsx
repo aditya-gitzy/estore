@@ -36,9 +36,8 @@ export function HeroSpotlight({
         setMouse({ x, y });
       }}
       onMouseLeave={() => setMouse({ x: 0, y: 0 })}
-      className="relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-3xl border border-cyan-400/25 bg-gradient-to-br from-[#0F1528]/95 via-[#0B0E19]/95 to-[#171209]/95 p-5 text-left shadow-[0_25px_70px_-20px_rgba(61,217,255,0.25)] sm:p-7"
+      className="rgb-box relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-3xl p-5 text-left sm:p-7"
     >
-      <div className="rgb-flow-line absolute inset-x-0 top-0 h-[2px]" />
 
       <div className="grid items-center gap-6 md:grid-cols-12">
         {/* Left: Spotlight Info */}

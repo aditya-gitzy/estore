@@ -24,9 +24,9 @@ export function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-cyan-400/15 bg-[#07080D]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 bg-[#05050a]/90 backdrop-blur-xl">
       {config.noticeBanner && (
-        <div className="border-b border-amber-400/20 bg-gradient-to-r from-[#0A1A4A] via-[#13192E] to-[#0A1A4A] px-4 py-1.5 text-center text-xs font-medium tracking-wide text-amber-300">
+        <div className="border-b border-white/10 bg-gradient-to-r from-[#0e0a24] via-[#13192E] to-[#1a0a24] px-4 py-1.5 text-center text-xs font-medium tracking-wide text-amber-300">
           <span className="inline-flex items-center gap-1.5">
             <Zap className="h-3.5 w-3.5 text-cyan-300" />
             {config.noticeBanner}
@@ -118,6 +118,7 @@ export function Navbar() {
           </div>
         </div>
       )}
+      <div className="rgb-flow-line h-[2px] w-full opacity-80" />
     </header>
   );
 }

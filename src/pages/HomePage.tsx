@@ -25,9 +25,10 @@ export function HomePage() {
   return (
     <div className="page-enter">
       {/* HERO */}
-      <section className="cyber-grid relative overflow-hidden border-b border-cyan-400/15 py-14 sm:py-20">
-        <div className="pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-cyan-500/15 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-amber-500/10 blur-[100px]" />
+      <section className="relative overflow-hidden py-14 sm:py-20">
+        <div className="hero-grid-floor" />
+        <div className="pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-purple-600/20 blur-[130px]" />
+        <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-cyan-500/15 blur-[110px]" />
 
         <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6">
           <div className="mb-3 text-xs font-extrabold tracking-[0.28em] text-amber-400 uppercase drop-shadow-[0_0_12px_rgba(245,158,11,0.5)]">
@@ -79,7 +80,7 @@ export function HomePage() {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-cyan-400/15 bg-[#0F121D]/90 px-4 py-4 backdrop-blur transition hover:border-cyan-400/40"
+                className="rgb-box rounded-2xl px-4 py-4 backdrop-blur transition hover:-translate-y-1"
               >
                 <div className="font-head text-xl font-extrabold text-amber-300 sm:text-2xl">
                   {stat.value}

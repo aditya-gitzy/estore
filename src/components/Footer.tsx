@@ -8,7 +8,8 @@ export function Footer() {
   const ownerUrl = buildTelegramMessageLink(config.telegramOwner, 'Hi SP STORE!');
 
   return (
-    <footer className="border-t border-cyan-400/15 bg-[#05060A] pt-12 pb-8">
+    <footer className="relative bg-[#040408] pt-12 pb-8">
+      <div className="rgb-flow-line absolute inset-x-0 top-0 h-[2px] opacity-80" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
