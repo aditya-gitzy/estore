@@ -232,9 +232,21 @@ export function AdminPage() {
 
 // ---------------- 1. STOCK & PRICE MANAGER ----------------
 
+function getNextStockCode(stock: StockItem[]): string {
+  let max = 0;
+  for (const item of stock) {
+    const match = /^SP-(\d+)$/i.exec(item.code.trim());
+    if (match) {
+      const n = Number(match[1]);
+      if (n > max) max = n;
+    }
+  }
+  return `SP-${String(max + 1).padStart(3, '0')}`;
+}
+
 function StockManager({ stock, onSaved }: { stock: StockItem[]; onSaved: (msg: string) => Promise<void> }) {
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [code, setCode] = useState('SP-');
+  const [code, setCode] = useState(() => getNextStockCode(stock));
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<StockCategory>('Mid Premium');
   const [price, setPrice] = useState('');
@@ -249,10 +261,17 @@ function StockManager({ stock, onSaved }: { stock: StockItem[]; onSaved: (msg: s
   const [images, setImages] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!editingId) {
+      setCode(getNextStockCode(stock));
+    }
+  }, [stock, editingId]);
 
   const resetForm = () => {
     setEditingId(null);
-    setCode('SP-');
+    setCode(getNextStockCode(stock));
     setTitle('');
     setCategory('Mid Premium');
     setPrice('');
@@ -265,6 +284,7 @@ function StockManager({ stock, onSaved }: { stock: StockItem[]; onSaved: (msg: s
     setStatus('available');
     setFeatured(true);
     setImages([]);
+    setFormError(null);
   };
 
   const startEdit = (item: StockItem) => {
@@ -288,12 +308,15 @@ function StockManager({ stock, onSaved }: { stock: StockItem[]; onSaved: (msg: s
   const handleImageUpload = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
     setUploading(true);
+    setFormError(null);
     try {
       const urls: string[] = [];
       for (const file of Array.from(files)) {
         urls.push(await uploadStoreImage('stock-images', file));
       }
       setImages((prev) => [...prev, ...urls]);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Image upload failed.');
     } finally {
       setUploading(false);
     }
@@ -303,6 +326,7 @@ function StockManager({ stock, onSaved }: { stock: StockItem[]; onSaved: (msg: s
     e.preventDefault();
     if (!supabase) return;
     setSaving(true);
+    setFormError(null);
     const payload = {
       code: code.trim().toUpperCase(),
       title: title.trim(),
@@ -324,15 +348,28 @@ function StockManager({ stock, onSaved }: { stock: StockItem[]; onSaved: (msg: s
     };
 
     if (editingId) {
-      await supabase.from('stock').update(payload).eq('id', editingId);
+      const { error } = await supabase.from('stock').update(payload).eq('id', editingId);
+      setSaving(false);
+      if (error) {
+        setFormError(error.message);
+        return;
+      }
       resetForm();
       await onSaved('Account updated.');
     } else {
-      await supabase.from('stock').insert(payload);
+      const { error } = await supabase.from('stock').insert(payload);
+      setSaving(false);
+      if (error) {
+        setFormError(
+          error.message.includes('stock_code_key')
+            ? `Account code "${payload.code}" already exists. Use a unique code like ${getNextStockCode(stock)}.`
+            : error.message
+        );
+        return;
+      }
       resetForm();
       await onSaved('New account added to stock.');
     }
-    setSaving(false);
   };
 
   const quickStatus = async (id: string, next: StockStatus) => {
@@ -444,6 +481,12 @@ function StockManager({ stock, onSaved }: { stock: StockItem[]; onSaved: (msg: s
           <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="accent-cyan-400" />
           Feature on Home Page
         </label>
+
+        {formError && (
+          <div className="rounded-xl border border-rose-400/30 bg-rose-500/15 p-3 text-xs font-medium text-rose-300">
+            {formError}
+          </div>
+        )}
 
         <button
           type="submit"
