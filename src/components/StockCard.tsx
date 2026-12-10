@@ -43,6 +43,7 @@ export function StockCard({ item }: { item: StockItem }) {
               alt={`${item.code} - ${item.title}`}
               className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               loading="lazy"
+              decoding="async"
             />
             {item.images.length > 1 && (
               <>

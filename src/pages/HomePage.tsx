@@ -27,8 +27,13 @@ export function HomePage() {
       {/* HERO */}
       <section className="relative overflow-hidden py-14 sm:py-20">
         <div className="hero-grid-floor" />
-        <div className="pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-purple-600/20 blur-[130px]" />
-        <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-cyan-500/15 blur-[110px]" />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 0%, rgba(138, 77, 255, 0.18), transparent 55%), radial-gradient(circle at 85% 85%, rgba(0, 229, 255, 0.12), transparent 45%)',
+          }}
+        />
 
         <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6">
           <div className="mb-3 text-xs font-extrabold tracking-[0.28em] text-amber-400 uppercase drop-shadow-[0_0_12px_rgba(245,158,11,0.5)]">

@@ -41,26 +41,28 @@
   background-size: 44px 44px;
 }
 
-/* 3D Moving Perspective Grid Floor (like ragegodstore.in) */
+/* 3D Moving Perspective Grid Floor (GPU-composited) */
 .hero-grid-floor {
   position: absolute;
   inset: 0 -20% -35% -20%;
   background-image:
-    linear-gradient(to right, rgba(0, 229, 255, 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(180, 60, 255, 0.22) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 229, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180, 60, 255, 0.2) 1px, transparent 1px);
   background-size: 48px 48px;
-  transform: perspective(500px) rotateX(62deg);
+  transform: perspective(500px) rotateX(62deg) translateZ(0);
   transform-origin: center bottom;
+  will-change: background-position;
+  contain: layout paint;
   mask-image: linear-gradient(to bottom, transparent 10%, rgba(0, 0, 0, 0.85) 55%, #000 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 10%, rgba(0, 0, 0, 0.85) 55%, #000 100%);
-  animation: gridmove 3s linear infinite;
+  animation: gridmove 3.4s linear infinite;
   pointer-events: none;
 }
 
 .text-gradient-brand {
   background: var(--rgb);
-  background-size: 300% 100%;
-  animation: rgbflow 6s linear infinite;
+  background-size: 200% 100%;
+  animation: rgbflow 8s linear infinite;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -68,55 +70,49 @@
 /* Flowing 9-stop Rainbow RGB Divider & Hairlines */
 .rgb-flow-line {
   background: var(--rgb);
-  background-size: 300% 100%;
-  animation: rgbflow 6s linear infinite;
+  background-size: 200% 100%;
+  animation: rgbflow 7s linear infinite;
 }
 
 /* Popping rainbow CTA text on Stock cards */
 .pop-rainbow {
   background: var(--rgb);
-  background-size: 300% 100%;
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation:
-    rgbflow 4.5s linear infinite,
-    pop-pulse 1.8s ease-in-out infinite;
+  will-change: transform;
+  animation: pop-pulse 2s ease-in-out infinite;
 }
 
 @keyframes pop-pulse {
   0%,
   100% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.35));
+    transform: scale(1) translateZ(0);
   }
   50% {
-    transform: scale(1.04);
-    filter: drop-shadow(0 0 14px rgba(255, 43, 214, 0.65));
+    transform: scale(1.04) translateZ(0);
   }
 }
 
-/* Rainbow Glowing Border Boxes & Cards */
+/* Rainbow Glowing Border Boxes & Cards (zero continuous repaint for 60fps scroll) */
 .card-glass,
 .rgb-box {
   background:
-    linear-gradient(180deg, rgba(18, 19, 34, 0.95) 0%, rgba(10, 10, 20, 0.98) 100%) padding-box,
+    linear-gradient(180deg, rgba(18, 19, 34, 0.96) 0%, rgba(10, 10, 20, 0.99) 100%) padding-box,
     var(--rgb) border-box;
-  background-size: 100% 100%, 300% 100%;
+  background-size: 100% 100%, 100% 100%;
   border: 1.5px solid transparent;
-  box-shadow:
-    0 12px 32px -12px rgba(0, 0, 0, 0.85),
-    0 0 22px rgba(138, 77, 255, 0.14);
-  animation: rgbflow 6s linear infinite;
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.85);
   transition:
-    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.3s ease;
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s ease;
 }
 
 .card-glass:hover,
 .rgb-box:hover {
   box-shadow:
-    0 18px 50px rgba(138, 77, 255, 0.28),
-    0 0 30px rgba(0, 229, 255, 0.18);
+    0 16px 40px rgba(138, 77, 255, 0.26),
+    0 0 24px rgba(0, 229, 255, 0.16);
 }
 
 /* Subtle scroll-triggered fade-in */
