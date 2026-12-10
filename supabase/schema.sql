@@ -238,7 +238,8 @@ values (
     "whatsappNumber": "",
     "instagramHandle": "",
     "youtubeHandle": "",
-    "dealsCount": "100+"
+    "dealsCount": "10,000+",
+    "reviewsEnabled": true
   }'::jsonb
 )
 on conflict (key) do nothing;

@@ -16,7 +16,7 @@ export function HomePage() {
     `Hi ${config.shortName}, I want to check available IDs.`
   );
 
-  const animatedDeals = useCountUp(100, 1100);
+  const animatedDeals = useCountUp(10000, 1400);
   const stockReveal = useReveal();
   const proofReveal = useReveal();
   const trustReveal = useReveal();
@@ -203,44 +203,48 @@ export function HomePage() {
           reviewsReveal.visible ? 'is-visible' : ''
         }`}
       >
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="text-xs font-bold tracking-widest text-amber-300 uppercase">
-              Community Feedback
-            </div>
-            <h2 className="mt-1 font-head text-2xl font-extrabold text-white sm:text-3xl">
-              What Buyers & Sellers Say
-            </h2>
-          </div>
-          <Link
-            to="/reviews"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-300 hover:underline"
-          >
-            Read all reviews <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {topReviews.map((rev) => (
-            <div key={rev.id} className="card-glass rounded-2xl p-6 hover:-translate-y-1">
-              <div className="flex items-center justify-between">
-                <div className="flex gap-1 text-amber-400">
-                  {Array.from({ length: rev.rating }).map((_, idx) => (
-                    <Star key={idx} className="h-4 w-4 fill-amber-400" />
-                  ))}
+        {config.reviewsEnabled !== false && (
+          <>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div className="text-xs font-bold tracking-widest text-amber-300 uppercase">
+                  Community Feedback
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Verified
-                </span>
+                <h2 className="mt-1 font-head text-2xl font-extrabold text-white sm:text-3xl">
+                  What Buyers & Sellers Say
+                </h2>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-slate-300">“{rev.message}”</p>
-              <div className="mt-4 border-t border-white/10 pt-3">
-                <div className="text-sm font-bold text-white">{rev.customer_name}</div>
-                <div className="text-xs text-cyan-300">{rev.deal_tag}</div>
-              </div>
+              <Link
+                to="/reviews"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-300 hover:underline"
+              >
+                Read all reviews <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-          ))}
-        </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {topReviews.map((rev) => (
+                <div key={rev.id} className="card-glass rounded-2xl p-6 hover:-translate-y-1">
+                  <div className="flex items-center justify-between">
+                    <div className="flex gap-1 text-amber-400">
+                      {Array.from({ length: rev.rating }).map((_, idx) => (
+                        <Star key={idx} className="h-4 w-4 fill-amber-400" />
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300">
+                      <CheckCircle2 className="h-3.5 w-3.5" /> Verified
+                    </span>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-300">“{rev.message}”</p>
+                  <div className="mt-4 border-t border-white/10 pt-3">
+                    <div className="text-sm font-bold text-white">{rev.customer_name}</div>
+                    <div className="text-xs text-cyan-300">{rev.deal_tag}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
 
         <div className="relative mt-14 overflow-hidden rounded-3xl border border-cyan-400/25 bg-gradient-to-r from-[#0A1A4A]/80 via-[#121629] to-[#1D1609]/80 p-8 text-center sm:p-12">
           <div className="rgb-flow-line absolute inset-x-0 top-0 h-[2px]" />

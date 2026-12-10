@@ -18,6 +18,10 @@ export function Navbar() {
   const { config } = useStore();
   const [open, setOpen] = useState(false);
 
+  const navItems = NAV_ITEMS.filter((item) =>
+    item.to === '/reviews' ? config.reviewsEnabled !== false : true
+  );
+
   const chatUrl = buildTelegramMessageLink(
     config.telegramOwner,
     `Hi ${config.shortName}, I want to enquire about BGMI accounts.`
@@ -50,7 +54,7 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -92,7 +96,7 @@ export function Navbar() {
       {open && (
         <div className="border-t border-white/10 bg-[#0B0D15] px-4 py-4 lg:hidden">
           <div className="grid gap-1.5">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}

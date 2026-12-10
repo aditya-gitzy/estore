@@ -8,6 +8,7 @@ import { HomePage } from './pages/HomePage';
 import { ProofsPage } from './pages/ProofsPage';
 import { ReviewsPage } from './pages/ReviewsPage';
 import { SocialsPage } from './pages/SocialsPage';
+import { StockDetailPage } from './pages/StockDetailPage';
 import { StockPage } from './pages/StockPage';
 import { UpdatesPage } from './pages/UpdatesPage';
 
@@ -18,6 +19,7 @@ function AnimatedRoutes() {
       <Routes location={location}>
         <Route path="/" element={<HomePage />} />
         <Route path="/stock" element={<StockPage />} />
+        <Route path="/stock/:code" element={<StockDetailPage />} />
         <Route path="/proofs" element={<ProofsPage />} />
         <Route path="/reviews" element={<ReviewsPage />} />
         <Route path="/buy-sell" element={<BuySellPage />} />

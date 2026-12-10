@@ -1,5 +1,6 @@
-import { ArrowRight, CheckCircle2, Copy, MessageCircle, Send } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Copy } from 'lucide-react';
 import { useState } from 'react';
+import { TelegramLogo, WhatsAppLogo } from '../components/BrandIcons';
 import { useStore } from '../context/StoreContext';
 import { buildTelegramMessageLink, buildWhatsAppLink } from '../lib/format';
 
@@ -84,7 +85,7 @@ export function BuySellPage() {
               rel="noreferrer"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] px-5 py-3 text-sm font-extrabold text-black transition hover:brightness-110"
             >
-              <Send className="h-4 w-4" />
+              <TelegramLogo className="h-4 w-4" />
               Send on Telegram
             </a>
             {buyWa ? (
@@ -94,7 +95,7 @@ export function BuySellPage() {
                 rel="noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-5 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25"
               >
-                <MessageCircle className="h-4 w-4" />
+                <WhatsAppLogo className="h-4 w-4" />
                 WhatsApp
               </a>
             ) : (
@@ -139,7 +140,7 @@ export function BuySellPage() {
               rel="noreferrer"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 px-5 py-3 text-sm font-extrabold text-black transition hover:brightness-110"
             >
-              <Send className="h-4 w-4" />
+              <TelegramLogo className="h-4 w-4" />
               Send on Telegram
             </a>
             {sellWa ? (
@@ -149,7 +150,7 @@ export function BuySellPage() {
                 rel="noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-5 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25"
               >
-                <MessageCircle className="h-4 w-4" />
+                <WhatsAppLogo className="h-4 w-4" />
                 WhatsApp
               </a>
             ) : null}

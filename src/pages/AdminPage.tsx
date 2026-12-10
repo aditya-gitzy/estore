@@ -222,7 +222,7 @@ export function AdminPage() {
       <div className="mt-8">
         {tab === 'stock' && <StockManager stock={stock} onSaved={async (m) => { await refreshAll(true); notify(m); }} />}
         {tab === 'proofs' && <ProofsManager proofs={proofs} onSaved={async (m) => { await refreshAll(true); notify(m); }} />}
-        {tab === 'reviews' && <ReviewsManager reviews={reviews} onSaved={async (m) => { await refreshAll(true); notify(m); }} />}
+        {tab === 'reviews' && <ReviewsManager reviews={reviews} config={config} onSaved={async (m) => { await refreshAll(true); notify(m); }} />}
         {tab === 'updates' && <UpdatesManager updates={updates} onSaved={async (m) => { await refreshAll(true); notify(m); }} />}
         {tab === 'settings' && <SettingsManager config={config} onSaved={async (m) => { await refreshAll(true); notify(m); }} />}
       </div>
@@ -401,7 +401,21 @@ function StockManager({ stock, onSaved }: { stock: StockItem[]; onSaved: (msg: s
 
         <input value={loginType} onChange={(e) => setLoginType(e.target.value)} placeholder="Login Bind (e.g. Single Twitter)" className="w-full rounded-xl border border-white/10 bg-[#090B12] px-3 py-2 text-sm text-white" />
         <input value={highlights} onChange={(e) => setHighlights(e.target.value)} placeholder="Highlights (comma separated)" className="w-full rounded-xl border border-white/10 bg-[#090B12] px-3 py-2 text-sm text-white" />
-        <textarea rows={3} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Short description..." className="w-full rounded-xl border border-white/10 bg-[#090B12] px-3 py-2 text-sm text-white" />
+        <div className="flex items-center justify-between pt-1">
+          <span className="text-[11px] font-semibold text-slate-400">Account Spec Pattern</span>
+          <button
+            type="button"
+            onClick={() =>
+              setDescription(
+                `COLLECTION - 66\nMYTHIC - 150/300\nLEVEL - ${level}\n\n#MYTHICxOUTFIT\nX-SUIT / ULTIMATE SET\n\n#GUNLABS\nM416 GLACIER LVL 7 [MAX]\n\nLOGIN - ${loginType.toUpperCase()}`
+              )
+            }
+            className="text-[11px] font-bold text-cyan-300 hover:underline"
+          >
+            + Insert Pattern Template
+          </button>
+        </div>
+        <textarea rows={6} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="COLLECTION - 66&#10;MYTHIC - 150/300&#10;#GUNLABS..." className="w-full rounded-xl border border-white/10 bg-[#090B12] px-3 py-2 font-mono text-xs text-white" />
 
         <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-cyan-400/40 bg-cyan-400/5 py-3 text-xs font-bold text-cyan-300 hover:bg-cyan-400/10">
           <UploadCloud className="h-4 w-4" />
@@ -583,7 +597,28 @@ function ProofsManager({ proofs, onSaved }: { proofs: { id: string; title: strin
 
 // ---------------- 3. REVIEWS MANAGER ----------------
 
-function ReviewsManager({ reviews, onSaved }: { reviews: { id: string; customer_name: string; rating: number; deal_tag: string; message: string; approved: boolean }[]; onSaved: (msg: string) => Promise<void> }) {
+function ReviewsManager({
+  reviews,
+  config,
+  onSaved,
+}: {
+  reviews: { id: string; customer_name: string; rating: number; deal_tag: string; message: string; approved: boolean }[];
+  config: StoreConfig;
+  onSaved: (msg: string) => Promise<void>;
+}) {
+  const isEnabled = config.reviewsEnabled !== false;
+
+  const toggleSection = async () => {
+    if (!supabase) return;
+    const next = !isEnabled;
+    await supabase.from('site_settings').upsert({
+      key: 'store_config',
+      value: { ...config, reviewsEnabled: next },
+      updated_at: new Date().toISOString(),
+    });
+    await onSaved(next ? 'Reviews section enabled on site.' : 'Reviews section completely shut off.');
+  };
+
   const toggleApprove = async (id: string, current: boolean) => {
     if (!supabase) return;
     await supabase.from('reviews').update({ approved: !current }).eq('id', id);
@@ -591,13 +626,35 @@ function ReviewsManager({ reviews, onSaved }: { reviews: { id: string; customer_
   };
 
   const removeReview = async (id: string) => {
-    if (!supabase || !window.confirm('Delete this review?')) return;
+    if (!supabase || !window.confirm('Delete this review permanently?')) return;
     await supabase.from('reviews').delete().eq('id', id);
     await onSaved('Review deleted.');
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
+      <div className="card-glass flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4">
+        <div>
+          <div className="font-head text-sm font-bold text-white">
+            Public Reviews Section (Spam Kill-Switch)
+          </div>
+          <p className="text-xs text-slate-400">
+            Shut off the entire Reviews page & Home preview if there is spam or unwanted feedback.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => void toggleSection()}
+          className={`rounded-xl px-4 py-2 text-xs font-extrabold transition ${
+            isEnabled
+              ? 'border border-emerald-400/40 bg-emerald-500/20 text-emerald-300 hover:bg-rose-500/20 hover:text-rose-300 hover:border-rose-400/40'
+              : 'border border-rose-400/40 bg-rose-500/20 text-rose-300 hover:bg-emerald-500/20 hover:text-emerald-300'
+          }`}
+        >
+          {isEnabled ? 'Reviews: ON (Click to Shut Off)' : 'Reviews: OFF (Click to Re-enable)'}
+        </button>
+      </div>
+
       {reviews.map((r) => (
         <div key={r.id} className="card-glass flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4">
           <div className="max-w-2xl">
@@ -742,6 +799,16 @@ function SettingsManager({ config, onSaved }: { config: StoreConfig; onSaved: (m
         <label className="text-xs text-slate-400">Top Announcement Banner</label>
         <input value={form.noticeBanner} onChange={(e) => setForm({ ...form, noticeBanner: e.target.value })} className="mt-1 w-full rounded-xl border border-white/10 bg-[#090B12] px-3 py-2 text-sm text-white" />
       </div>
+
+      <label className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+        <input
+          type="checkbox"
+          checked={form.reviewsEnabled !== false}
+          onChange={(e) => setForm({ ...form, reviewsEnabled: e.target.checked })}
+          className="h-4 w-4 accent-cyan-400"
+        />
+        Show Customer Reviews Section on Website
+      </label>
 
       <button type="submit" disabled={saving} className="rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] px-6 py-2.5 text-sm font-extrabold text-black">
         {saving ? 'Saving...' : 'Save Store Settings'}

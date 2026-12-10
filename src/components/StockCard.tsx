@@ -1,5 +1,6 @@
-import { ChevronLeft, ChevronRight, Lock, MessageCircle, Shield, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Lock, Sparkles } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import {
   buildStockBuyMessage,
@@ -8,6 +9,7 @@ import {
   formatINR,
 } from '../lib/format';
 import type { StockItem } from '../types/store';
+import { TelegramLogo, WhatsAppLogo } from './BrandIcons';
 
 export function StockCard({ item }: { item: StockItem }) {
   const { config } = useStore();
@@ -103,9 +105,11 @@ export function StockCard({ item }: { item: StockItem }) {
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-head text-base font-bold leading-snug text-white line-clamp-2">
-          {item.title}
-        </h3>
+        <Link to={`/stock/${item.code}`} className="group/title block">
+          <h3 className="font-head text-base font-bold leading-snug text-white line-clamp-2 transition group-hover/title:text-cyan-300">
+            {item.title}
+          </h3>
+        </Link>
 
         <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-300">
           <span className="rounded-md bg-white/5 px-2.5 py-1">Lvl {item.level}</span>
@@ -158,11 +162,17 @@ export function StockCard({ item }: { item: StockItem }) {
           </div>
 
           <div className="mt-4 flex gap-2">
+            <Link
+              to={`/stock/${item.code}`}
+              className="inline-flex items-center justify-center gap-1 rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-3.5 py-2.5 text-xs font-bold text-cyan-200 transition hover:bg-cyan-400/20"
+            >
+              View ID <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
             {item.status === 'sold' ? (
               <button
                 type="button"
                 disabled
-                className="w-full cursor-not-allowed rounded-xl border border-white/10 bg-white/5 py-2.5 text-sm font-bold text-slate-500"
+                className="flex-1 cursor-not-allowed rounded-xl border border-white/10 bg-white/5 py-2.5 text-sm font-bold text-slate-500"
               >
                 Sold Out
               </button>
@@ -174,8 +184,8 @@ export function StockCard({ item }: { item: StockItem }) {
                   rel="noreferrer"
                   className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5D061] px-4 py-2.5 text-sm font-bold text-black transition hover:brightness-110"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  Buy on Telegram
+                  <TelegramLogo className="h-4 w-4" />
+                  Buy Now
                 </a>
                 {whatsappUrl && (
                   <a
@@ -183,9 +193,9 @@ export function StockCard({ item }: { item: StockItem }) {
                     target="_blank"
                     rel="noreferrer"
                     title="Buy on WhatsApp"
-                    className="inline-flex items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-2.5 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/25"
+                    className="inline-flex items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-3 py-2.5 transition hover:bg-emerald-500/25"
                   >
-                    <Shield className="h-4 w-4" />
+                    <WhatsAppLogo className="h-4 w-4" />
                   </a>
                 )}
               </>

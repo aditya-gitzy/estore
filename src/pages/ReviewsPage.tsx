@@ -4,13 +4,31 @@ import { useStore } from '../context/StoreContext';
 import { submitPublicReview } from '../lib/storeApi';
 
 export function ReviewsPage() {
-  const { reviews } = useStore();
+  const { reviews, config } = useStore();
   const [name, setName] = useState('');
   const [dealTag, setDealTag] = useState('');
   const [rating, setRating] = useState(5);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  if (config.reviewsEnabled === false) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-20 text-center">
+        <div className="card-glass rounded-2xl p-10">
+          <ShieldAlert className="mx-auto h-9 w-9 text-amber-300" />
+          <h1 className="mt-3 font-head text-2xl font-black text-white">
+            Customer Reviews Paused
+          </h1>
+          <p className="mt-2 text-sm text-slate-400">
+            The Reviews section is currently disabled by the Store Owner. Please check our{' '}
+            <span className="font-semibold text-cyan-300">Deal Proofs</span> page or message the
+            owner directly on Telegram.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

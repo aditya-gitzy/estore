@@ -62,4 +62,5 @@ export interface StoreConfig {
   instagramHandle: string;
   youtubeHandle: string;
   dealsCount: string;
+  reviewsEnabled: boolean;
 }

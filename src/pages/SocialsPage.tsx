@@ -1,4 +1,10 @@
-import { Camera, ExternalLink, MessageCircle, PlayCircle, Send, ShieldAlert } from 'lucide-react';
+import { ExternalLink, ShieldAlert } from 'lucide-react';
+import {
+  InstagramLogo,
+  TelegramLogo,
+  WhatsAppLogo,
+  YouTubeLogo,
+} from '../components/BrandIcons';
 import { useStore } from '../context/StoreContext';
 import { buildTelegramMessageLink, buildWhatsAppLink } from '../lib/format';
 
@@ -15,7 +21,7 @@ export function SocialsPage() {
       url: ownerLink,
       desc: 'Primary contact for buying, selling, and verifying any deal.',
       badge: 'Primary',
-      icon: Send,
+      Logo: TelegramLogo,
     },
     {
       name: 'Main Stock Channel',
@@ -23,7 +29,7 @@ export function SocialsPage() {
       url: config.telegramChannel,
       desc: 'New accounts are posted here first with full details.',
       badge: 'Official',
-      icon: Send,
+      Logo: TelegramLogo,
     },
     {
       name: 'Deal Proofs Channel',
@@ -31,7 +37,7 @@ export function SocialsPage() {
       url: config.telegramProofs,
       desc: 'Live archive of completed deals and customer payouts.',
       badge: 'Verified',
-      icon: Send,
+      Logo: TelegramLogo,
     },
     {
       name: 'Official WhatsApp',
@@ -39,7 +45,7 @@ export function SocialsPage() {
       url: whatsappLink,
       desc: 'Direct WhatsApp support (managed by owner in Admin).',
       badge: whatsappLink ? 'Active' : 'Soon',
-      icon: MessageCircle,
+      Logo: WhatsAppLogo,
     },
     {
       name: 'Instagram',
@@ -49,7 +55,7 @@ export function SocialsPage() {
         : null,
       desc: 'Reels, highlights, and account showcases.',
       badge: config.instagramHandle ? 'Active' : 'Soon',
-      icon: Camera,
+      Logo: InstagramLogo,
     },
     {
       name: 'YouTube',
@@ -59,7 +65,7 @@ export function SocialsPage() {
         : null,
       desc: 'Account tours and crate opening videos.',
       badge: config.youtubeHandle ? 'Active' : 'Soon',
-      icon: PlayCircle,
+      Logo: YouTubeLogo,
     },
   ];
 
@@ -81,8 +87,8 @@ export function SocialsPage() {
           <div key={ch.name} className="card-glass flex flex-col justify-between rounded-2xl p-5">
             <div>
               <div className="flex items-center justify-between">
-                <div className="rounded-xl border border-cyan-400/30 bg-cyan-400/10 p-2.5 text-cyan-300">
-                  <ch.icon className="h-5 w-5" />
+                <div className="rounded-xl border border-white/10 bg-white/5 p-2">
+                  <ch.Logo className="h-7 w-7" />
                 </div>
                 <span
                   className={`rounded-md px-2.5 py-0.5 text-[11px] font-bold uppercase ${

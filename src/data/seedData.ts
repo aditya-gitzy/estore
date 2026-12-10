@@ -11,7 +11,8 @@ export const DEFAULT_STORE_CONFIG: StoreConfig = {
   whatsappNumber: '',
   instagramHandle: '',
   youtubeHandle: '',
-  dealsCount: '100+',
+  dealsCount: '10,000+',
+  reviewsEnabled: true,
 };
 
 export const SEED_STOCK: StockItem[] = [
@@ -27,7 +28,7 @@ export const SEED_STOCK: StockItem[] = [
     login_type: 'Single Twitter',
     highlights: ['M416 Glacier Max', 'AKM Glacier Max', 'Pagani Supercar', '14 Mythic Outfits'],
     description:
-      'Clean single-bind Twitter account with full recovery info. Level 78, dual Glacier Max guns, Pagani supercar skin, and 14 mythics ready for immediate handover.',
+      'COLLECTION - 74\nMYTHIC - 140/300\nLEVEL - 78\n\n#MYTHICxOUTFIT\nPHARAOH GOLDEN SET\nBLOOD RAVEN MASK\n14x MYTHIC OUTFITS\n\n#GUNLABS & VEHICLES\nM416 GLACIER LVL 7 [MAX]\nAKM GLACIER LVL 7 [MAX]\nPAGANI ZONDA SUPERCAR\n\nLOGIN - SINGLE TWITTER (CLEAN BIND)',
     images: ['/demo/sp-001-glacier.jpg', '/demo/sp-003-pharaoh.jpg'],
     status: 'available',
     featured: true,
@@ -45,7 +46,7 @@ export const SEED_STOCK: StockItem[] = [
     login_type: 'Single Facebook',
     highlights: ['M416 Fool Lv.5', 'Black Mummy Set', '22 Mythics', 'Clean Bind'],
     description:
-      'High-demand mid-budget account featuring M416 Fool Level 5 hit effect and Black Mummy Ultimate. Verified single login.',
+      'COLLECTION - 68\nMYTHIC - 110/300\nLEVEL - 72\n\n#MYTHICxOUTFIT\nBLACK MUMMY ULTIMATE SET\nJOKER FOOL SET\n22x MYTHIC OUTFITS\n\n#GUNLABS\nM416 THE FOOL LVL 5 [HIT EFFECT]\nUMP EMP LVL 4 [KILL MSG]\n\nLOGIN - SINGLE FACEBOOK (CLEAN BIND)',
     images: ['/demo/sp-002-mummy.jpg', '/demo/sp-001-glacier.jpg'],
     status: 'available',
     featured: true,
@@ -63,7 +64,7 @@ export const SEED_STOCK: StockItem[] = [
     login_type: 'Single Google',
     highlights: ['Pharaoh X-Suit Lv.4', 'McLaren + Ferrari', 'M416 Tidal Lv.7', '38 Mythics'],
     description:
-      'Collector-grade BGMI ID with upgraded Pharaoh X-Suit, triple supercar skins, and maxed primary ARs.',
+      'COLLECTION - 82\nMYTHIC - 210/300\nLEVEL - 81\n\n#MYTHICxOUTFIT\nPHARAOH X-SUIT LVL 4\nPOSEIDON X-SUIT LVL 2\n38x MYTHIC OUTFITS\n\n#GUNLABS & SUPERCARS\nM416 TIDAL EMBRACE LVL 7 [MAX]\nMCLAREN 570S + FERRARI SF90\nKOENIGSEGG GEMERA\n\nLOGIN - SINGLE GOOGLE (CLEAN BIND)',
     images: ['/demo/sp-003-pharaoh.jpg', '/demo/sp-001-glacier.jpg'],
     status: 'available',
     featured: true,

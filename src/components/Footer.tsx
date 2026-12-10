@@ -29,7 +29,9 @@ export function Footer() {
             <div className="mt-3 grid grid-cols-2 gap-2 text-sm text-slate-300">
               <Link to="/stock" className="hover:text-cyan-300">Available Stock</Link>
               <Link to="/proofs" className="hover:text-cyan-300">Deal Proofs</Link>
-              <Link to="/reviews" className="hover:text-cyan-300">Customer Reviews</Link>
+              {config.reviewsEnabled !== false && (
+                <Link to="/reviews" className="hover:text-cyan-300">Customer Reviews</Link>
+              )}
               <Link to="/buy-sell" className="hover:text-cyan-300">Buy / Sell ID</Link>
               <Link to="/updates" className="hover:text-cyan-300">Store Updates</Link>
               <Link to="/socials" className="hover:text-cyan-300">Official Socials</Link>
