@@ -72,6 +72,29 @@
   animation: rgbflow 6s linear infinite;
 }
 
+/* Popping rainbow CTA text on Stock cards */
+.pop-rainbow {
+  background: var(--rgb);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    rgbflow 4.5s linear infinite,
+    pop-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pop-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.35));
+  }
+  50% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 14px rgba(255, 43, 214, 0.65));
+  }
+}
+
 /* Rainbow Glowing Border Boxes & Cards */
 .card-glass,
 .rgb-box {

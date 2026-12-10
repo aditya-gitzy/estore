@@ -74,7 +74,7 @@ export function HomePage() {
           <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               { label: 'Deals Completed', value: `${animatedDeals.toLocaleString('en-IN')}+` },
-              { label: 'Proof-Backed', value: `${proofs.length}+ Listed` },
+              { label: 'Happy Customers', value: '95%+' },
               { label: 'Owner Support', value: '24/7 Direct' },
               { label: 'Handover Speed', value: 'Instant' },
             ].map((stat) => (

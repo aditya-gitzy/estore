@@ -1,4 +1,4 @@
-import { Filter, RotateCcw, Search } from 'lucide-react';
+import { Filter, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { StockCard } from '../components/StockCard';
 import { useStore } from '../context/StoreContext';
@@ -7,31 +7,18 @@ const CATEGORIES = ['All', 'Budget', 'Mid Premium', 'High Premium', 'Offer Sale'
 
 export function StockPage() {
   const { stock, loading } = useStore();
-  const [search, setSearch] = useState('');
   const [category, setCategory] = useState<string>('All');
   const [hideSold, setHideSold] = useState(true);
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-
     return stock
       .filter((item) => item.status !== 'hidden')
       .filter((item) => (hideSold ? item.status !== 'sold' : true))
       .filter((item) => (category === 'All' ? true : item.category === category))
-      .filter((item) => {
-        if (!q) return true;
-        return (
-          item.code.toLowerCase().includes(q) ||
-          item.title.toLowerCase().includes(q) ||
-          item.login_type.toLowerCase().includes(q) ||
-          item.highlights.some((h) => h.toLowerCase().includes(q))
-        );
-      })
       .sort((a, b) => Number(b.featured) - Number(a.featured));
-  }, [stock, search, category, hideSold]);
+  }, [stock, category, hideSold]);
 
   const resetFilters = () => {
-    setSearch('');
     setCategory('All');
     setHideSold(true);
   };
@@ -45,8 +32,9 @@ export function StockPage() {
           </div>
           <h1 className="mt-1 font-head text-3xl font-black text-white">BGMI Accounts in Stock</h1>
           <p className="mt-2 text-sm text-slate-400">
-            Tap <span className="font-semibold text-amber-300">Buy on Telegram</span> on any card to
-            message the owner with the Account ID and price automatically pre-filled.
+            Tap any account to view full details or hit{' '}
+            <span className="font-semibold text-amber-300">Buy Now</span> to message the owner with
+            the ID &amp; price pre-filled.
           </p>
         </div>
         <div className="text-xs font-semibold text-slate-400">
@@ -54,20 +42,9 @@ export function StockPage() {
         </div>
       </div>
 
-      {/* Filters */}
+      {/* Category & Status Filters */}
       <div className="card-glass mt-8 rounded-2xl p-4 sm:p-5">
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search ID (SP-001), Glacier, Fool, X-Suit, Ferrari..."
-            className="w-full rounded-xl border border-white/10 bg-[#090B12] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400/50 focus:outline-none"
-          />
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => (
               <button

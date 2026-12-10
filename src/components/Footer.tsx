@@ -1,4 +1,4 @@
-import { Lock, Send, ShieldAlert } from 'lucide-react';
+import { Send, ShieldAlert } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { buildTelegramMessageLink } from '../lib/format';
@@ -63,13 +63,7 @@ export function Footer() {
           <div>
             © {new Date().getFullYear()} {config.shortName}. Not affiliated with KRAFTON or BGMI.
           </div>
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-slate-400 transition hover:border-cyan-400/40 hover:text-cyan-300"
-          >
-            <Lock className="h-3 w-3" />
-            Owner Admin
-          </Link>
+          <div>Direct Owner Deals Only • Trusted Since 2021</div>
         </div>
       </div>
     </footer>

@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronLeft, ChevronRight, Lock, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
@@ -111,33 +111,14 @@ export function StockCard({ item }: { item: StockItem }) {
           </h3>
         </Link>
 
-        <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-300">
-          <span className="rounded-md bg-white/5 px-2.5 py-1">Lvl {item.level}</span>
-          <span className="rounded-md bg-white/5 px-2.5 py-1">{item.mythics} Mythics</span>
-          <span className="inline-flex items-center gap-1 rounded-md bg-cyan-400/10 px-2.5 py-1 text-cyan-300">
-            <Lock className="h-3 w-3" />
-            {item.login_type}
+        <Link
+          to={`/stock/${item.code}`}
+          className="mt-4 inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-center transition hover:border-cyan-400/40"
+        >
+          <span className="pop-rainbow font-head text-xs font-black tracking-wider uppercase sm:text-[13px]">
+            TAP &amp; CHECK FULL ID DETAIL
           </span>
-        </div>
-
-        {item.highlights?.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {item.highlights.slice(0, 4).map((hl, idx) => (
-              <span
-                key={idx}
-                className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-slate-300"
-              >
-                • {hl}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {item.description && (
-          <p className="mt-3 text-xs leading-relaxed text-slate-400 line-clamp-2">
-            {item.description}
-          </p>
-        )}
+        </Link>
 
         <div className="mt-auto pt-5">
           <div className="flex items-end justify-between border-t border-white/10 pt-4">
